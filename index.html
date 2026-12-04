@@ -604,7 +604,7 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
     </div>
   </section>
 
-  <section class="seccion oscuro participacion" id="participacion" hidden>
+  <section class="seccion oscuro participacion" id="part-final" hidden>
     <div class="contenedor">
       <p class="eyebrow" data-i18n="part_eyebrow">Con alegría</p>
       <h2 class="titulo" data-i18n="part_titulo">Ustedes son parte de nuestra historia</h2>
@@ -746,7 +746,7 @@ if(PARTICIPACION){
   cambia('#raspa [data-i18n="raspa_titulo"]',"data-i18n","part_raspa_titulo");
   cambia('#raspa-canvas',"data-i18n-aria","part_raspa_aria");
   cambia('.pie [data-i18n="fecha_pie"]',"data-i18n","part_pie");
-  document.getElementById("participacion").hidden=false;
+  document.getElementById("part-final").hidden=false;
 }
 let lang = (invitado&&invitado.lang) || leer("dyc-lang") || "es";
 if(!T[lang]) lang="es";
@@ -1024,6 +1024,17 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#generador"||locat
 /* ===== Inicio ===== */
 vistaGenerador();
 aplicarIdioma();
+/* Participación: sin sobre; es un anuncio, no una invitación */
+if(PARTICIPACION){
+  abierto=true;
+  $("pantalla-sobre").hidden=true;
+  document.body.classList.remove("cerrado");
+  btnM.hidden=false;
+  video.play().catch(()=>{});
+  hojas.iniciar();
+  const primerToque=()=>{if(audio.paused)sonar()};
+  document.addEventListener("pointerdown",primerToque,{once:true});
+}
 altsGaleria();
 $("btn-es").addEventListener("click",altsGaleria);$("btn-en").addEventListener("click",altsGaleria);
 })();
