@@ -276,6 +276,10 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
 .reg-num{margin:.15rem 0 0;font-family:var(--f-serif);font-size:1.45rem;font-weight:600;letter-spacing:.04em;color:var(--bosque);font-variant-numeric:lining-nums}
 .reg-copiar{flex:none;font-family:var(--f-sans);font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid var(--jade);background:transparent;color:var(--jade);cursor:pointer}
 .reg-copiar.ok{background:var(--jade);color:var(--lino)}
+/* Modo participación (#participacion) */
+.modo-part #detalles,.modo-part #vestimenta,.modo-part #regalos,.modo-part #confirmar,.modo-part .lugar-raspa,.modo-part .raspa-fecha [data-i18n="hora"]{display:none!important}
+.participacion .part-texto{font-size:clamp(1.2rem,5vw,1.4rem);max-width:28em}
+.participacion{padding-bottom:clamp(40px,8vw,72px)}
 /* Regalos sobre fondo oscuro */
 .oscuro.regalos .prenda,.oscuro .reg-datos{background:var(--lino) var(--papel);border-color:rgba(184,154,94,.6)}
 .oscuro .reg-otra{color:#CFD6C6}
@@ -600,6 +604,16 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
     </div>
   </section>
 
+  <section class="seccion oscuro participacion" id="participacion" hidden>
+    <div class="contenedor">
+      <p class="eyebrow" data-i18n="part_eyebrow">Con alegría</p>
+      <h2 class="titulo" data-i18n="part_titulo">Ustedes son parte de nuestra historia</h2>
+      <div class="divisor"><svg aria-hidden="true"><use href="#rama"/></svg></div>
+      <p class="texto part-texto" data-i18n="part_texto">Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieran la noticia por nosotros, porque son personas muy importantes en nuestra vida.</p>
+      <p class="texto part-texto" data-i18n="part_texto2">Les agradecemos sus oraciones y su cariño en esta nueva etapa.</p>
+    </div>
+  </section>
+
   <footer class="pie" data-hojas>
     <img class="monograma" src="media/monograma/oscuro.png" alt="Monograma D | C" width="600" height="600">
     <p class="n">Diana &amp; Carlos</p>
@@ -674,7 +688,7 @@ const T = {
     rsvp_asiste:c=>c.n===1?"¿Asistirá?":"¿Asistirán?", rsvp_si:"Sí, con alegría", rsvp_no:c=>c.n===1?"No podré asistir":"No podremos asistir",
     rsvp_personas:"Personas que asistirán", rsvp_mensaje:"Mensaje para los novios (opcional)", rsvp_boton:"Confirmar por WhatsApp", rsvp_nota:"Se abrirá WhatsApp con su mensaje listo para enviar.",
     reg_eyebrow:"Mesa de regalos", reg_titulo:"Su presencia es nuestro mejor regalo", reg_texto:"Si además desean tener un detalle con nosotros, les dejamos nuestra lista de regalos.", reg_otra:"¿Prefieren otra forma de tener un detalle con nosotros?", reg_lista_que:"Lista de regalos", reg_ver_lista:"Ver la lista", reg_cuenta_sub:"Cuentas de ahorros en pesos", reg_ver_datos:"Ver datos", reg_ocultar:"Ocultar datos", reg_titular:"A nombre de", reg_cedula:"Cédula", reg_copiar:"Copiar", reg_copiado:"Copiado",
-    pie_gracias:"Con amor y gratitud", musica:"Música: pausar o reproducir",
+    pie_gracias:"Con amor y gratitud", part_eyebrow:"Con alegría", part_titulo:"Ustedes son parte de nuestra historia", part_texto:"Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieran la noticia por nosotros, porque son personas muy importantes en nuestra vida.", part_texto2:"Les agradecemos sus oraciones y su cariño en esta nueva etapa.", part_bienv:"Con alegría les participamos nuestro matrimonio.", part_raspa_titulo:"Descubra la fecha", part_raspa_aria:"Tarjeta para descubrir la fecha", part_raspa_listo:"¡Nos casamos!", part_pie:"13 de marzo de 2027", musica:"Música: pausar o reproducir",
     cal_titulo:"Boda de Diana y Carlos", cal_det:"Ceremonia y recepción a partir de las 11:30 a. m.",
     wa_si:(nom,k,n,msg)=>"Hola, Diana y Carlos. Les saluda "+nom+". Con mucha alegría confirmo nuestra asistencia a su boda el sábado 13 de marzo de 2027. Asistiremos "+k+(n?" de "+n:"")+(k===1?" persona.":" personas.")+(msg?"\n\nMensaje: "+msg:""),
     wa_no:(nom,msg)=>"Hola, Diana y Carlos. Les saluda "+nom+". Con pena les aviso que no podremos asistir a su boda el 13 de marzo de 2027. Les deseamos muchas bendiciones."+(msg?"\n\nMensaje: "+msg:""),
@@ -700,7 +714,7 @@ const T = {
     rsvp_asiste:"Will you attend?", rsvp_si:"Joyfully accept", rsvp_no:"Regretfully decline",
     rsvp_personas:"Number attending", rsvp_mensaje:"Message for the couple (optional)", rsvp_boton:"Reply on WhatsApp", rsvp_nota:"WhatsApp will open with your message ready to send.",
     reg_eyebrow:"Gifts", reg_titulo:"Your presence is our greatest gift", reg_texto:"If you would also like to give us a gift, here is our gift registry.", reg_otra:"Would you prefer another way to give us a gift?", reg_lista_que:"Gift registry", reg_ver_lista:"View the registry", reg_cuenta_sub:"Savings accounts in Dominican pesos (DOP)", reg_ver_datos:"Show details", reg_ocultar:"Hide details", reg_titular:"Account holder", reg_cedula:"ID number (cédula)", reg_copiar:"Copy", reg_copiado:"Copied",
-    pie_gracias:"With love and gratitude", musica:"Music: pause or play",
+    pie_gracias:"With love and gratitude", part_eyebrow:"With joy", part_titulo:"You are part of our story", part_texto:"We will celebrate our wedding in an intimate setting, with a small group. Even so, we wanted you to hear the news from us, because you are very important people in our lives.", part_texto2:"We are grateful for your prayers and your love in this new chapter.", part_bienv:"We joyfully share with you the news of our marriage.", part_raspa_titulo:"Scratch to reveal the date", part_raspa_aria:"Scratch card that reveals the date", part_raspa_listo:"We are getting married!", part_pie:"March 13, 2027", musica:"Music: pause or play",
     cal_titulo:"Diana & Carlos's Wedding", cal_det:"Ceremony and reception starting at 11:30 AM.",
     wa_si:(nom,k,n,msg)=>"Hello Diana and Carlos, this is "+nom+". We joyfully accept your invitation to your wedding on Saturday, March 13, 2027. Number attending: "+k+(n?" of "+n:"")+"."+(msg?"\n\nMessage: "+msg:""),
     wa_no:(nom,msg)=>"Hello Diana and Carlos, this is "+nom+". Sadly, we will not be able to attend your wedding on March 13, 2027. We wish you every blessing."+(msg?"\n\nMessage: "+msg:""),
@@ -724,6 +738,16 @@ function decodificar(hash){
   try{const p=deHex(m[1]);if(firma(SAL+p)!==m[2])return null;const [n,l,...r]=p.split("|");const pases=parseInt(n,10);if(!(pases>=1&&pases<=20))return null;return {nombre:r.join("|"),pases,lang:l==="en"?"en":"es"}}catch(e){return null}
 }
 const invitado = decodificar(location.hash);
+const PARTICIPACION = location.hash==="#participacion";
+if(PARTICIPACION){
+  document.documentElement.classList.add("modo-part");
+  const cambia=(sel,attr,k)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,k)};
+  cambia('#bienvenida [data-i18n="bienv_texto"]',"data-i18n","part_bienv");
+  cambia('#raspa [data-i18n="raspa_titulo"]',"data-i18n","part_raspa_titulo");
+  cambia('#raspa-canvas',"data-i18n-aria","part_raspa_aria");
+  cambia('.pie [data-i18n="fecha_pie"]',"data-i18n","part_pie");
+  document.getElementById("participacion").hidden=false;
+}
 let lang = (invitado&&invitado.lang) || leer("dyc-lang") || "es";
 if(!T[lang]) lang="es";
 const ctx = {n: invitado?invitado.pases:2};
@@ -865,7 +889,7 @@ function revisar(){
 }
 function revelar(){
   if(raspado)return;raspado=true;cv.classList.add("fuera");
-  $("raspa-listo").textContent=tx("raspa_listo");
+  $("raspa-listo").textContent=tx(PARTICIPACION?"part_raspa_listo":"raspa_listo");
   const caja=$("raspa-caja");
   if(!reduce)for(let i=0;i<22;i++){const s=document.createElement("span");s.className="chispa";s.style.left=(40+Math.random()*20)+"%";s.style.top=(40+Math.random()*20)+"%";s.style.setProperty("--dx",(Math.random()*240-120)+"px");s.style.setProperty("--dy",(Math.random()*160-80)+"px");caja.appendChild(s);setTimeout(()=>s.remove(),1200)}
 }
@@ -995,7 +1019,7 @@ $("gen-btn").addEventListener("click",()=>{
     bs.append(b1,b2,a);d.append(h,code,bs);res.appendChild(d);
   });
 });
-window.addEventListener("hashchange",()=>{if(location.hash==="#generador"||!$("generador").hidden)location.reload()});
+window.addEventListener("hashchange",()=>{if(location.hash==="#generador"||location.hash==="#participacion"||!$("generador").hidden)location.reload()});
 
 /* ===== Inicio ===== */
 vistaGenerador();
