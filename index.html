@@ -282,6 +282,14 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
 .participacion{padding-bottom:16px}
 .modo-part .pie{padding-top:24px}
 .modo-part .pie .f{display:none}
+.portada-noticia{position:relative;margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(1.25rem,5.2vw,1.5rem);color:var(--tinta-2);max-width:20em}
+.portada-mono{position:relative;width:min(64vw,270px);aspect-ratio:1;margin:.6rem 0 .2rem;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.portada-mono img{width:100%;height:100%;display:block;transition:transform .5s ease}
+.portada-mono::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1.5px solid var(--champan);opacity:0;animation:pulso 2.6s ease-out infinite;pointer-events:none}
+@keyframes pulso{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+.portada-mono:active img{transform:scale(.96)}
+.portada-toque{position:relative;margin:0;font-family:var(--f-sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--eucalipto)}
+@media (prefers-reduced-motion:reduce){.portada-mono::after{animation:none;opacity:.5}}
 .part-saludo{margin:0 0 .2rem;font-family:var(--f-script);font-size:clamp(2.2rem,10vw,3rem);line-height:1.15;color:var(--jade)}
 /* Regalos sobre fondo oscuro */
 .oscuro.regalos .prenda,.oscuro .reg-datos{background:var(--lino) var(--papel);border-color:rgba(184,154,94,.6)}
@@ -373,6 +381,14 @@ fieldset.campo{border:0;margin:0;padding:0;min-width:0}
 </div>
 
 <!-- ======== Sobre ======== -->
+<div class="pantalla-sobre portada-anu" id="portada-anu" hidden>
+  <p class="sobre-pre">Diana <span class="amp">&amp;</span> Carlos</p>
+  <p class="portada-noticia" id="portada-noticia" data-i18n="port_noticia">Tenemos una noticia para compartir</p>
+  <button class="portada-mono" id="portada-mono" type="button" data-i18n-aria="port_abrir" aria-label="Abrir el anuncio">
+    <img src="media/monograma/claro.png" alt="" width="600" height="600">
+  </button>
+  <p class="portada-toque" data-i18n="port_toque">Toque el monograma</p>
+</div>
 <div class="pantalla-sobre" id="pantalla-sobre">
   <p class="sobre-pre">Diana <span class="amp">&amp;</span> Carlos</p>
   <div class="sobre" id="sobre">
@@ -696,7 +712,7 @@ const T = {
     rsvp_asiste:c=>c.n===1?"¿Asistirá?":"¿Asistirán?", rsvp_si:"Sí, con alegría", rsvp_no:c=>c.n===1?"No podré asistir":"No podremos asistir",
     rsvp_personas:"Personas que asistirán", rsvp_mensaje:"Mensaje para los novios (opcional)", rsvp_boton:"Confirmar por WhatsApp", rsvp_nota:"Se abrirá WhatsApp con su mensaje listo para enviar.",
     reg_eyebrow:"Mesa de regalos", reg_titulo:"Su presencia es nuestro mejor regalo", reg_texto:"Si además desean tener un detalle con nosotros, les dejamos nuestra lista de regalos.", reg_otra:"¿Prefieren otra forma de tener un detalle con nosotros?", reg_lista_que:"Lista de regalos", reg_ver_lista:"Ver la lista", reg_cuenta_sub:"Cuentas de ahorros en pesos", reg_ver_datos:"Ver datos", reg_ocultar:"Ocultar datos", reg_titular:"A nombre de", reg_cedula:"Cédula", reg_copiar:"Copiar", reg_copiado:"Copiado",
-    pie_gracias:"Con amor y gratitud", part_eyebrow:"Con alegría", part_titulo:c=>c.nom?c.nom+(c.n===1?", eres parte de nuestra historia":", son parte de nuestra historia"):"Ustedes son parte de nuestra historia", part_texto:c=>c.n===1?"Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieras la noticia por nosotros, porque eres una persona muy importante en nuestra vida.":"Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieran la noticia por nosotros, porque son personas muy importantes en nuestra vida.", part_texto2:c=>c.n===1?"Te agradecemos tus oraciones y tu cariño en esta nueva etapa.":"Les agradecemos sus oraciones y su cariño en esta nueva etapa.", part_bienv:c=>(c.nom?"n":"N")+"os llena de alegría anunciar"+(c.n===1?"te":"les")+" nuestro matrimonio.", part_raspa_titulo:"Descubra la fecha", part_raspa_aria:"Tarjeta para descubrir la fecha", part_raspa_listo:"¡Nos casamos!", part_pie:"13 de marzo de 2027", musica:"Música: pausar o reproducir",
+    pie_gracias:"Con amor y gratitud", part_eyebrow:"Con alegría", port_noticia:c=>c.nom?c.nom+", tenemos una noticia para "+(c.n===1?"ti":"ustedes"):"Tenemos una noticia para compartir", port_toque:"Toque el monograma", port_abrir:"Abrir el anuncio", part_titulo:c=>c.nom?c.nom+(c.n===1?", eres parte de nuestra historia":", son parte de nuestra historia"):"Ustedes son parte de nuestra historia", part_texto:c=>c.n===1?"Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieras la noticia por nosotros, porque eres una persona muy importante en nuestra vida.":"Celebraremos nuestra boda en un ambiente íntimo, con un grupo pequeño. Aun así, queríamos que supieran la noticia por nosotros, porque son personas muy importantes en nuestra vida.", part_texto2:c=>c.n===1?"Te agradecemos tus oraciones y tu cariño en esta nueva etapa.":"Les agradecemos sus oraciones y su cariño en esta nueva etapa.", part_bienv:c=>(c.nom?"n":"N")+"os llena de alegría anunciar"+(c.n===1?"te":"les")+" nuestro matrimonio.", part_raspa_titulo:"Descubra la fecha", part_raspa_aria:"Tarjeta para descubrir la fecha", part_raspa_listo:"¡Nos casamos!", part_pie:"13 de marzo de 2027", musica:"Música: pausar o reproducir",
     cal_titulo:"Boda de Diana y Carlos", cal_det:"Ceremonia y recepción a partir de las 11:30 a. m.",
     wa_si:(nom,k,n,msg)=>"Hola, Diana y Carlos. Les saluda "+nom+". Con mucha alegría confirmo nuestra asistencia a su boda el sábado 13 de marzo de 2027. Asistiremos "+k+(n?" de "+n:"")+(k===1?" persona.":" personas.")+(msg?"\n\nMensaje: "+msg:""),
     wa_no:(nom,msg)=>"Hola, Diana y Carlos. Les saluda "+nom+". Con pena les aviso que no podremos asistir a su boda el 13 de marzo de 2027. Les deseamos muchas bendiciones."+(msg?"\n\nMensaje: "+msg:""),
@@ -722,7 +738,7 @@ const T = {
     rsvp_asiste:"Will you attend?", rsvp_si:"Joyfully accept", rsvp_no:"Regretfully decline",
     rsvp_personas:"Number attending", rsvp_mensaje:"Message for the couple (optional)", rsvp_boton:"Reply on WhatsApp", rsvp_nota:"WhatsApp will open with your message ready to send.",
     reg_eyebrow:"Gifts", reg_titulo:"Your presence is our greatest gift", reg_texto:"If you would also like to give us a gift, here is our gift registry.", reg_otra:"Would you prefer another way to give us a gift?", reg_lista_que:"Gift registry", reg_ver_lista:"View the registry", reg_cuenta_sub:"Savings accounts in Dominican pesos (DOP)", reg_ver_datos:"Show details", reg_ocultar:"Hide details", reg_titular:"Account holder", reg_cedula:"ID number (cédula)", reg_copiar:"Copy", reg_copiado:"Copied",
-    pie_gracias:"With love and gratitude", part_eyebrow:"With joy", part_titulo:c=>c.nom?c.nom+", you are part of our story":"You are part of our story", part_texto:c=>"We will celebrate our wedding in an intimate setting, with a small group. Even so, we wanted you to hear the news from us, because you are "+(c.n===1?"a very important person":"very important people")+" in our lives.", part_texto2:"We are grateful for your prayers and your love in this new chapter.", part_bienv:c=>(c.nom?"i":"I")+"t fills us with joy to announce our marriage"+(c.nom?" to you.":"."), part_raspa_titulo:"Scratch to reveal the date", part_raspa_aria:"Scratch card that reveals the date", part_raspa_listo:"We are getting married!", part_pie:"March 13, 2027", musica:"Music: pause or play",
+    pie_gracias:"With love and gratitude", part_eyebrow:"With joy", port_noticia:c=>c.nom?c.nom+", we have some news for you":"We have some news to share", port_toque:"Tap the monogram", port_abrir:"Open the announcement", part_titulo:c=>c.nom?c.nom+", you are part of our story":"You are part of our story", part_texto:c=>"We will celebrate our wedding in an intimate setting, with a small group. Even so, we wanted you to hear the news from us, because you are "+(c.n===1?"a very important person":"very important people")+" in our lives.", part_texto2:"We are grateful for your prayers and your love in this new chapter.", part_bienv:c=>(c.nom?"i":"I")+"t fills us with joy to announce our marriage"+(c.nom?" to you.":"."), part_raspa_titulo:"Scratch to reveal the date", part_raspa_aria:"Scratch card that reveals the date", part_raspa_listo:"We are getting married!", part_pie:"March 13, 2027", musica:"Music: pause or play",
     cal_titulo:"Diana & Carlos's Wedding", cal_det:"Ceremony and reception starting at 11:30 AM.",
     wa_si:(nom,k,n,msg)=>"Hello Diana and Carlos, this is "+nom+". We joyfully accept your invitation to your wedding on Saturday, March 13, 2027. Number attending: "+k+(n?" of "+n:"")+"."+(msg?"\n\nMessage: "+msg:""),
     wa_no:(nom,msg)=>"Hello Diana and Carlos, this is "+nom+". Sadly, we will not be able to attend your wedding on March 13, 2027. We wish you every blessing."+(msg?"\n\nMessage: "+msg:""),
@@ -1047,12 +1063,18 @@ aplicarIdioma();
 if(PARTICIPACION){
   abierto=true;
   $("pantalla-sobre").hidden=true;
-  document.body.classList.remove("cerrado");
-  btnM.hidden=false;
-  video.play().catch(()=>{});
-  hojas.iniciar();
-  const primerToque=()=>{if(audio.paused)sonar()};
-  document.addEventListener("pointerdown",primerToque,{once:true});
+  const port=$("portada-anu");port.hidden=false;
+  let abiertoAnu=false;
+  $("portada-mono").addEventListener("click",()=>{
+    if(abiertoAnu)return;abiertoAnu=true;
+    sonar();
+    video.play().catch(()=>{});
+    port.classList.add("salir");
+    document.body.classList.remove("cerrado");
+    btnM.hidden=false;
+    hojas.iniciar();
+    setTimeout(()=>{port.hidden=true},950);
+  });
 }
 altsGaleria();
 $("btn-es").addEventListener("click",altsGaleria);$("btn-en").addEventListener("click",altsGaleria);
